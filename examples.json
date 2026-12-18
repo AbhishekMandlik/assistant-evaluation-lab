@@ -1,0 +1,28 @@
+[
+  {
+    "id": "archive-continuation",
+    "question": "How do I read the next page of a fictional archive search?",
+    "evidence": ["Limit each response with page_size. For another page, send the prior response's resume_token."],
+    "requirements": {
+      "set page size": ["page_size"],
+      "use the continuation token": ["resume_token"]
+    },
+    "answers": {
+      "candidate": ["Set page_size and pass resume_token to fetch the following page."],
+      "baseline": ["Set page_size.", "Set page_size and reuse resume_token."]
+    }
+  },
+  {
+    "id": "export-expiry",
+    "question": "How do I download and later retry an expired fictional export?",
+    "evidence": ["Use download_url to download the result. Export links expire after 24 hours."],
+    "requirements": {
+      "use the download URL": ["download_url"],
+      "request a new export after expiry": ["request a new export", "start a new export"]
+    },
+    "answers": {
+      "candidate": ["Download from download_url. Once it expires, request a new export."],
+      "baseline": ["Download from download_url.", "Download from download_url."]
+    }
+  }
+]
